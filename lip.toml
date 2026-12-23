@@ -1,0 +1,15 @@
+format = 4
+id = "local/Bedrock4DGeometryCompat"
+version = "0.1.0"
+
+[info]
+name = "Bedrock 4D Geometry Compatibility"
+description = "Restores loading of custom geometry from user skin packs on Minecraft Bedrock client."
+tags = ["client", "skins", "geometry", "experimental"]
+
+[[variants.""]]
+side = "client"
+platform = "win-x64"
+
+[variants."".deps]
+"github.com/LiteLDev/LeviLamina" = "26.60.14"

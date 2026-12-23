@@ -1,0 +1,6 @@
+build/
+bin/
+.xmake/
+.xmake-cache/
+*.user
+*.suo

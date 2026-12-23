@@ -1,0 +1,56 @@
+name: Build Windows DLL
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Xmake 3.0+
+        uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.0.0"
+
+      - name: Set up LLVM / Clang-CL
+        uses: ZhongRuoyu/setup-llvm@v0
+        with:
+          llvm-version: 22
+
+      - name: Update Xmake repositories
+        run: xmake repo -u
+
+      - name: Configure client x64 release
+        run: xmake f -a x64 -m release -p windows --target_type=client -y
+
+      - name: Build and package mod
+        run: xmake -w -y
+
+      - name: Verify output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "bin")) {
+            throw "Xmake reported success but did not create bin/."
+          }
+          Get-ChildItem bin -Recurse -File | Format-Table FullName, Length
+          $dll = Get-ChildItem bin -Recurse -Filter "*.dll" -File
+          if (-not $dll) {
+            throw "No DLL was found in bin/."
+          }
+
+      - name: Upload mod package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bedrock4DGeometryCompat-windows-x64
+          path: bin/
+          if-no-files-found: error
+          retention-days: 14
