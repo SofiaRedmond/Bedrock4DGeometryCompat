@@ -24,7 +24,7 @@ jobs:
       - name: Set up Xmake 3.0+
         uses: xmake-io/github-action-setup-xmake@v1
         with:
-          xmake-version: "3.0.0"
+          xmake-version: "3.0.9"
 
       - name: Set up LLVM / Clang-CL
         uses: ZhongRuoyu/setup-llvm@v0
