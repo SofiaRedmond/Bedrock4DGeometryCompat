@@ -16,6 +16,11 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Set up Visual Studio C++ environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
       - name: Set up Xmake 3.0+
         uses: xmake-io/github-action-setup-xmake@v1
         with:
@@ -30,7 +35,7 @@ jobs:
         run: xmake repo -u
 
       - name: Configure client x64 release
-        run: xmake f -a x64 -m release -p windows --target_type=client -y
+        run: xmake f -a x64 -m release -p windows --target_type=client --toolchain=clang-cl -y
 
       - name: Build and package mod
         run: xmake -w -y
